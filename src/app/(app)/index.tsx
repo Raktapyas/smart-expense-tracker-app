@@ -1,4 +1,5 @@
 import { ActivityIndicator, View } from 'react-native';
+import { useRouter } from 'expo-router';
 
 import { ApiError } from '@/api/client';
 import { useAuth } from '@/auth/auth-context';
@@ -19,6 +20,7 @@ import { useColors } from '@/theme';
 export default function HomeScreen() {
   const { user } = useAuth();
   const colors = useColors();
+  const router = useRouter();
   const { data, error, isPending, isRefetching, refetch } = useDashboard();
 
   const firstName = user?.name.split(' ')[0] ?? '';
@@ -30,6 +32,7 @@ export default function HomeScreen() {
         <AppText variant="muted">{data?.month_label ?? ' '}</AppText>
         <AppText variant="title">Hello, {firstName}</AppText>
       </View>
+      <Button title="Add transaction" onPress={() => router.push('/transactions/new')} />
 
       {isPending ? <ActivityIndicator color={colors.accent} style={{ marginTop: 24 }} /> : null}
 

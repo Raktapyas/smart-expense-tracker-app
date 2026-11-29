@@ -60,3 +60,11 @@ Docs: https://docs.expo.dev/eas/index.md
 - The query cache is cleared on sign-out. Never keep one user's data after sign-out.
 - Reusable UI lives in src/components (ui.tsx, section-card.tsx, transaction-row.tsx, budget-progress.tsx).
 - For money arithmetic use toCents()/fromCents() from src/lib/money.ts, never floating-point maths on strings.
+
+## Forms and lists
+- Forms keep their state in useState, send a typed payload through api(), and show the server's per-field messages with
+  ApiError.fieldError(). Amounts stay strings; never convert them to numbers for arithmetic.
+- After any change to transactions call invalidateMoneyData(queryClient) from
+  src/features/transactions/invalidate.ts, so the list, the dashboard and the account balances refresh.
+- Lists use useInfiniteQuery with the API's pagination (meta.current_page / meta.last_page) and a FlatList.
+- Pickers use OptionPicker, dates use DateField, and modal form screens use FormScreen.

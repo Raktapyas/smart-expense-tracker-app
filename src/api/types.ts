@@ -74,3 +74,35 @@ export type DashboardData = {
   over_budget_count: number;
   insights: Insight[];
 };
+export type Category = {
+  id: number;
+  name: string;
+  type: 'income' | 'expense';
+  color: string | null;
+  icon: string | null;
+  parent_id: number | null;
+  is_custom: boolean;
+};
+
+export type TransactionPage = {
+  data: Transaction[];
+  meta: { current_page: number; last_page: number; total: number };
+  totals: { range: string; income: string; expense: string };
+};
+
+export type TransactionPayload = {
+  type: TransactionType;
+  account_id: number;
+  transfer_account_id: number | null;
+  category_id: number | null;
+  amount: string;
+  occurred_on: string;
+  merchant: string | null;
+  note: string | null;
+};
+
+export type Suggestion = {
+  category_id: number | null;
+  category_name: string | null;
+  source: 'rule' | 'history' | null;
+};
