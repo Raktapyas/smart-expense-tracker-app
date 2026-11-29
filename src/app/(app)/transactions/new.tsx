@@ -4,7 +4,7 @@ import { ActivityIndicator, View } from 'react-native';
 
 import { api } from '@/api/client';
 import { FormScreen } from '@/components/form-screen';
-import { AppText, Card } from '@/components/ui';
+import { AppText, Button, Card } from '@/components/ui';
 import { useAccounts } from '@/features/accounts/use-accounts';
 import { invalidateMoneyData } from '@/features/transactions/invalidate';
 import { TransactionForm } from '@/features/transactions/transaction-form';
@@ -29,10 +29,8 @@ export default function NewTransactionScreen() {
       <FormScreen>
         <Card>
           <AppText variant="heading">Add an account first</AppText>
-          <AppText variant="muted">
-            Transactions belong to an account. Add one on the website for now; account management arrives in the app in
-            the next step.
-          </AppText>
+          <AppText variant="muted">Transactions belong to an account.</AppText>
+          <Button title="Add account" onPress={() => router.replace('/accounts/new')} />
         </Card>
       </FormScreen>
     );

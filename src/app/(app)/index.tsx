@@ -48,10 +48,8 @@ export default function HomeScreen() {
           {data.accounts.length === 0 ? (
             <Card>
               <AppText variant="heading">Add your first account</AppText>
-              <AppText variant="muted">
-                Add a cash, bank or wallet account on the website to start tracking. Account management arrives in the
-                app in an upcoming step.
-              </AppText>
+              <AppText variant="muted">Add a cash, bank or wallet account to start tracking.</AppText>
+              <Button title="Add account" onPress={() => router.push('/accounts/new')} />
             </Card>
           ) : null}
           <BalanceCard data={data} />

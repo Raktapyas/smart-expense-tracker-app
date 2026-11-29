@@ -106,3 +106,15 @@ export type Suggestion = {
   category_name: string | null;
   source: 'rule' | 'history' | null;
 };
+
+export type AccountPayload = {
+  name: string;
+  type: string;
+  opening_balance: string;
+  color: string;
+};
+
+export type BudgetPayload = {
+  category_id: number | null;
+  amount: string;
+};

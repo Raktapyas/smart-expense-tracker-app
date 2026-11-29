@@ -68,3 +68,10 @@ Docs: https://docs.expo.dev/eas/index.md
   src/features/transactions/invalidate.ts, so the list, the dashboard and the account balances refresh.
 - Lists use useInfiniteQuery with the API's pagination (meta.current_page / meta.last_page) and a FlatList.
 - Pickers use OptionPicker, dates use DateField, and modal form screens use FormScreen.
+
+## Accounts and budgets
+- Accounts and budgets have no "show" endpoint: edit screens find the item in the cached list (useAccounts / useBudgets).
+- After changing an account call invalidateAccounts(queryClient); after changing a budget call invalidateBudgets(queryClient).
+- Accounts are archived, never deleted. A budget is one per expense category plus one overall budget.
+- Use sanitizeAmount()/normalizeAmount() from src/lib/amount.ts for money text inputs.
+- Screens that are not tabs live under the More tab (src/app/(app)/more/...) as a stack.

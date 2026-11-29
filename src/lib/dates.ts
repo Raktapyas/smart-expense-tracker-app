@@ -25,3 +25,24 @@ export function toIsoDate(date: Date): string {
 export function todayIso(): string {
   return toIsoDate(new Date());
 }
+const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+/** "2026-11" -> "November 2026". */
+export function formatMonth(yearMonth: string): string {
+  const [year, month] = yearMonth.split('-').map(Number);
+
+  return `${MONTH_NAMES[month - 1]} ${year}`;
+}

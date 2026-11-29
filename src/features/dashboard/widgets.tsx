@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import { ComponentProps } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import type { Account, Budget, DashboardData, Insight, Transaction } from '@/api/types';
 import { BudgetProgress } from '@/components/budget-progress';
@@ -94,16 +95,23 @@ export function InsightsCard({ insights }: { insights: Insight[] }) {
 
 export function BudgetsCard({ budgets, overCount }: { budgets: Budget[]; overCount: number }) {
   const colors = useColors();
+  const router = useRouter();
 
-  const chip =
-    overCount > 0 ? (
-      <View style={{ backgroundColor: `${colors.expense}26`, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 }}>
-        <AppText style={{ color: colors.expense, fontSize: 12, fontWeight: '600' }}>{overCount} over budget</AppText>
-      </View>
-    ) : undefined;
+  const right = (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+      {overCount > 0 ? (
+        <View style={{ backgroundColor: `${colors.expense}26`, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 }}>
+          <AppText style={{ color: colors.expense, fontSize: 12, fontWeight: '600' }}>{overCount} over budget</AppText>
+        </View>
+      ) : null}
+      <Pressable accessibilityRole="button" hitSlop={8} onPress={() => router.push('/more/budgets')}>
+        <AppText style={{ color: colors.accent, fontWeight: '500', fontSize: 14 }}>Manage</AppText>
+      </Pressable>
+    </View>
+  );
 
   return (
-    <SectionCard title="Budgets" right={chip}>
+    <SectionCard title="Budgets" right={right}>
       {budgets.length === 0 ? (
         <AppText variant="muted">No budgets yet. Monthly limits help keep spending on track.</AppText>
       ) : (
@@ -213,8 +221,17 @@ function Legend({ color, label }: { color: string; label: string }) {
 }
 
 export function AccountsCard({ accounts }: { accounts: Account[] }) {
+  const colors = useColors();
+  const router = useRouter();
+
   return (
-    <SectionCard title="Accounts">
+    <SectionCard
+      title="Accounts"
+      right={
+        <Pressable accessibilityRole="button" hitSlop={8} onPress={() => router.push('/accounts')}>
+          <AppText style={{ color: colors.accent, fontWeight: '500', fontSize: 14 }}>Manage</AppText>
+        </Pressable>
+      }>
       {accounts.length === 0 ? (
         <AppText variant="muted">No accounts yet.</AppText>
       ) : (
