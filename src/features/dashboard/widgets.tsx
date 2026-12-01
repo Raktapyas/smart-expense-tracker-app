@@ -57,7 +57,13 @@ const INSIGHT_ICONS: Record<string, IconName> = {
   repeat: 'repeat',
 };
 
-export function InsightsCard({ insights }: { insights: Insight[] }) {
+export function InsightsCard({
+  insights,
+  onAction,
+}: {
+  insights: Insight[];
+  onAction?: (target: string) => void;
+}) {
   const colors = useColors();
 
   if (insights.length === 0) {
@@ -71,6 +77,7 @@ export function InsightsCard({ insights }: { insights: Insight[] }) {
     <SectionCard title="Insights">
       {insights.map((insight, index) => {
         const tint = toneColor(insight.tone);
+        const action = insight.action;
 
         return (
           <View key={`${index}-${insight.text}`} style={{ flexDirection: 'row', gap: space.md, alignItems: 'flex-start' }}>
@@ -85,7 +92,14 @@ export function InsightsCard({ insights }: { insights: Insight[] }) {
               }}>
               <Ionicons name={INSIGHT_ICONS[insight.icon] ?? 'information-circle-outline'} size={18} color={tint} />
             </View>
-            <AppText style={{ flex: 1, fontSize: 14, lineHeight: 20 }}>{insight.text}</AppText>
+            <View style={{ flex: 1, gap: 4 }}>
+              <AppText style={{ fontSize: 14, lineHeight: 20 }}>{insight.text}</AppText>
+              {action && onAction ? (
+                <Pressable accessibilityRole="button" hitSlop={6} onPress={() => onAction(action.target)}>
+                  <AppText style={{ color: colors.accent, fontSize: 13, fontWeight: '500' }}>{action.label}</AppText>
+                </Pressable>
+              ) : null}
+            </View>
           </View>
         );
       })}

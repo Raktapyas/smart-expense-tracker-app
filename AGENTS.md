@@ -75,3 +75,11 @@ Docs: https://docs.expo.dev/eas/index.md
 - Accounts are archived, never deleted. A budget is one per expense category plus one overall budget.
 - Use sanitizeAmount()/normalizeAmount() from src/lib/amount.ts for money text inputs.
 - Screens that are not tabs live under the More tab (src/app/(app)/more/...) as a stack.
+
+## Insights, smart rules and recurring
+- Insights, rules and recurring screens live in the More stack (src/app/(app)/more/...). Their hooks are in
+  src/features/insights, src/features/rules and src/features/recurring.
+- An insight's action.target is a screen name, never a URL; open it with openInsightTarget().
+- Transaction-changing mutations must also invalidate ['insights']. Use invalidateMoneyData, invalidateBudgets,
+  invalidateRecurring or invalidateRules, which already do.
+- Recurring edit screens find the item in the cached list; type, frequency and start date are fixed after creation.

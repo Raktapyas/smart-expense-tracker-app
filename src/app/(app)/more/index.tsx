@@ -1,5 +1,5 @@
-import { Alert, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { Alert, View } from 'react-native';
 
 import { useAuth } from '@/auth/auth-context';
 import { MenuRow } from '@/components/menu-row';
@@ -37,11 +37,26 @@ export default function MoreScreen() {
           onPress={() => router.push('/more/budgets')}
         />
         <View style={{ height: 1, backgroundColor: colors.line }} />
-        <MenuRow icon="bar-chart-outline" title="Insights" hint="Coming soon" disabled />
+        <MenuRow
+          icon="bar-chart-outline"
+          title="Insights"
+          hint="How this month compares"
+          onPress={() => router.push('/more/insights')}
+        />
         <View style={{ height: 1, backgroundColor: colors.line }} />
-        <MenuRow icon="sparkles-outline" title="Smart rules" hint="Coming soon" disabled />
+        <MenuRow
+          icon="sparkles-outline"
+          title="Smart rules"
+          hint="Automatic categories"
+          onPress={() => router.push('/more/rules')}
+        />
         <View style={{ height: 1, backgroundColor: colors.line }} />
-        <MenuRow icon="repeat" title="Recurring" hint="Coming soon" disabled />
+        <MenuRow
+          icon="repeat"
+          title="Recurring"
+          hint="Rent, salary, subscriptions"
+          onPress={() => router.push('/more/recurring')}
+        />
       </Card>
 
       <Button title="Sign out" variant="secondary" onPress={confirmSignOut} />

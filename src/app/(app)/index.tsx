@@ -15,6 +15,7 @@ import {
   TrendCard,
 } from '@/features/dashboard/widgets';
 import { useDashboard } from '@/features/dashboard/use-dashboard';
+import { openInsightTarget } from '@/features/insights/navigate';
 import { useColors } from '@/theme';
 
 export default function HomeScreen() {
@@ -53,7 +54,7 @@ export default function HomeScreen() {
             </Card>
           ) : null}
           <BalanceCard data={data} />
-          <InsightsCard insights={data.insights} />
+          <InsightsCard insights={data.insights} onAction={(target) => openInsightTarget(router, target)} />
           <BudgetsCard budgets={data.budgets} overCount={data.over_budget_count} />
           <CategoryBreakdownCard data={data} />
           <TrendCard trend={data.trend} />

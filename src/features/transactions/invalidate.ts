@@ -7,5 +7,6 @@ export function invalidateMoneyData(queryClient: QueryClient) {
     queryClient.invalidateQueries({ queryKey: ['transaction'] }),
     queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
     queryClient.invalidateQueries({ queryKey: ['accounts'] }),
+    queryClient.invalidateQueries({ queryKey: ['insights'] }),
   ]);
 }

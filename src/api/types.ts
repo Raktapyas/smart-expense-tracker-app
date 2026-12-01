@@ -118,3 +118,54 @@ export type BudgetPayload = {
   category_id: number | null;
   amount: string;
 };
+
+export type Rule = {
+  id: number;
+  keyword: string;
+  category_id: number;
+  category?: { id: number; name: string; type: 'income' | 'expense' };
+  created_at: string | null;
+};
+
+export type Frequency = 'weekly' | 'monthly' | 'yearly';
+
+export type Recurring = {
+  id: number;
+  type: TransactionType;
+  frequency: Frequency;
+  frequency_label: string;
+  amount: string;
+  merchant: string | null;
+  note: string | null;
+  account_id: number;
+  transfer_account_id: number | null;
+  category_id: number | null;
+  account?: { id: number; name: string };
+  transfer_account?: { id: number; name: string } | null;
+  category?: { id: number; name: string; color: string | null; icon: string | null } | null;
+  starts_on: string;
+  next_run_on: string;
+  ends_on: string | null;
+  last_run_on: string | null;
+  is_active: boolean;
+  status: 'Active' | 'Paused' | 'Ended';
+};
+
+export type RecurringPayload = {
+  type: TransactionType;
+  frequency: Frequency;
+  account_id: number;
+  transfer_account_id: number | null;
+  category_id: number | null;
+  amount: string;
+  starts_on: string;
+  ends_on: string | null;
+  merchant: string | null;
+  note: string | null;
+};
+
+export type InsightsReport = {
+  period_label: string;
+  insights: Insight[];
+  comparison: { name: string; current: string; previous: string; change: number | null }[];
+};

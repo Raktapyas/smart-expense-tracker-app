@@ -5,5 +5,6 @@ export function invalidateBudgets(queryClient: QueryClient) {
   return Promise.all([
     queryClient.invalidateQueries({ queryKey: ['budgets'] }),
     queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
+    queryClient.invalidateQueries({ queryKey: ['insights'] }),
   ]);
 }

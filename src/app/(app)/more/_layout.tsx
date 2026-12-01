@@ -17,6 +17,11 @@ export default function MoreLayout() {
       <Stack.Screen name="budgets/index" options={{ title: 'Budgets' }} />
       <Stack.Screen name="budgets/new" options={{ title: 'Add budget', presentation: 'modal' }} />
       <Stack.Screen name="budgets/[id]" options={{ title: 'Edit budget', presentation: 'modal' }} />
+      <Stack.Screen name="insights" options={{ title: 'Insights' }} />
+      <Stack.Screen name="rules" options={{ title: 'Smart rules' }} />
+      <Stack.Screen name="recurring/index" options={{ title: 'Recurring' }} />
+      <Stack.Screen name="recurring/new" options={{ title: 'Add recurring', presentation: 'modal' }} />
+      <Stack.Screen name="recurring/[id]" options={{ title: 'Edit recurring', presentation: 'modal' }} />
     </Stack>
   );
 }
