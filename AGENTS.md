@@ -83,3 +83,9 @@ Docs: https://docs.expo.dev/eas/index.md
 - Transaction-changing mutations must also invalidate ['insights']. Use invalidateMoneyData, invalidateBudgets,
   invalidateRecurring or invalidateRules, which already do.
 - Recurring edit screens find the item in the cached list; type, frequency and start date are fixed after creation.
+
+## Settings
+- Settings live in src/app/(app)/more/settings.tsx and use PATCH /user, PUT /user/password and DELETE /user.
+- After a profile change call updateUser() from useAuth() so the rest of the app shows the new name and email.
+- After deleting the account call signOut(); the server has already removed every token.
+- Never run destructive tests (password change, account deletion) against a real account; use a throwaway user.

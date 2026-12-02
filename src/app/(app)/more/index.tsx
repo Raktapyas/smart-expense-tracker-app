@@ -57,6 +57,13 @@ export default function MoreScreen() {
           hint="Rent, salary, subscriptions"
           onPress={() => router.push('/more/recurring')}
         />
+        <View style={{ height: 1, backgroundColor: colors.line }} />
+        <MenuRow
+          icon="settings-outline"
+          title="Settings"
+          hint="Profile, password, delete account"
+          onPress={() => router.push('/more/settings')}
+        />
       </Card>
 
       <Button title="Sign out" variant="secondary" onPress={confirmSignOut} />

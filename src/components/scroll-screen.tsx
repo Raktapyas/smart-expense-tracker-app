@@ -20,6 +20,8 @@ export function ScrollScreen({
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScrollView
         contentContainerStyle={{ padding: space.xl, gap: space.lg, paddingBottom: space.xxl }}
+        keyboardDismissMode="interactive"
+        automaticallyAdjustKeyboardInsets
         keyboardShouldPersistTaps="handled"
         refreshControl={
           onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.muted} /> : undefined
