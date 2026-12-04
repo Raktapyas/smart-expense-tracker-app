@@ -45,6 +45,13 @@ export default function MoreScreen() {
         />
         <View style={{ height: 1, backgroundColor: colors.line }} />
         <MenuRow
+          icon="pricetag-outline"
+          title="Categories"
+          hint="Your own categories"
+          onPress={() => router.push('/more/categories')}
+        />
+        <View style={{ height: 1, backgroundColor: colors.line }} />
+        <MenuRow
           icon="sparkles-outline"
           title="Smart rules"
           hint="Automatic categories"

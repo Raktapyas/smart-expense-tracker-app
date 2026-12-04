@@ -89,3 +89,11 @@ Docs: https://docs.expo.dev/eas/index.md
 - After a profile change call updateUser() from useAuth() so the rest of the app shows the new name and email.
 - After deleting the account call signOut(); the server has already removed every token.
 - Never run destructive tests (password change, account deletion) against a real account; use a throwaway user.
+
+## Categories
+- The Categories screen lives in src/app/(app)/more/categories/. Built-in categories (is_custom false) are read-only; the
+  type of an own category cannot change.
+- GET /categories returns per-user usage counts. Build the delete warning with deletionWarning() from
+  src/features/categories/deletion-warning.ts.
+- After changing a category call invalidateCategories(queryClient, removed). Deleting must pass true, because
+  transactions, budgets, rules and recurring schedules that referenced it change too.

@@ -82,6 +82,7 @@ export type Category = {
   icon: string | null;
   parent_id: number | null;
   is_custom: boolean;
+  usage?: { transactions: number; budgets: number; rules: number; recurring: number };
 };
 
 export type TransactionPage = {
@@ -168,4 +169,10 @@ export type InsightsReport = {
   period_label: string;
   insights: Insight[];
   comparison: { name: string; current: string; previous: string; change: number | null }[];
+};
+
+export type CategoryPayload = {
+  name: string;
+  type: 'income' | 'expense';
+  color: string;
 };

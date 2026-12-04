@@ -22,6 +22,9 @@ export default function MoreLayout() {
       <Stack.Screen name="recurring/index" options={{ title: 'Recurring' }} />
       <Stack.Screen name="recurring/new" options={{ title: 'Add recurring', presentation: 'modal' }} />
       <Stack.Screen name="recurring/[id]" options={{ title: 'Edit recurring', presentation: 'modal' }} />
+      <Stack.Screen name="categories/index" options={{ title: 'Categories' }} />
+      <Stack.Screen name="categories/new" options={{ title: 'Add category', presentation: 'modal' }} />
+      <Stack.Screen name="categories/[id]" options={{ title: 'Edit category', presentation: 'modal' }} />
       <Stack.Screen name="settings" options={{ title: 'Settings' }} />
     </Stack>
   );
