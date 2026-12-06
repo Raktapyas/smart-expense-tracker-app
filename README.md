@@ -1,56 +1,54 @@
-# Welcome to your Expo app 👋
+# Smart Expense Tracker (mobile app)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+The iPhone and Android app for Smart Expense Tracker, built with React Native, Expo Router and TypeScript. It talks to the
+Laravel backend in the `smart-expense-tracker` repository through its JSON API (see `docs/api.md` there).
 
-## Get started
+## Features
 
-1. Install dependencies
+Dashboard with insights, budgets and a 6-month trend; transactions with filters, search, add, edit and delete; accounts
+and budgets; custom categories; smart rules; recurring transactions; settings (profile, password, account deletion).
+Amounts are NPR with lakh/crore grouping.
+
+## Setup
+
+1. Install Node.js (LTS) and the Expo Go app on your phone.
+2. `npm install`
+3. Create `.env.local` (git-ignored) with your backend address:
 
    ```bash
-   npm install
+   echo "EXPO_PUBLIC_API_URL=http://$(ipconfig getifaddr en0):8000/api/v1" > .env.local
    ```
 
-2. Start the app
+4. Start the backend on all network interfaces, from the Laravel repo:
 
    ```bash
-   npx expo start
+   php artisan serve --host=0.0.0.0 --port=8000
    ```
 
-In the output, you'll find options to open the app in a
+5. Start the app and open it in Expo Go (same Wi-Fi as your computer):
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+   ```bash
+   npx expo start -c
+   ```
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Scripts
 
-## Get a fresh project
+| Command | What it does |
+| --- | --- |
+| `npm test` | unit tests for the money, amount and date helpers |
+| `npx tsc --noEmit` | type-check |
+| `npm run lint` | lint |
 
-When you're ready, run:
+## Structure
 
-```bash
-npm run reset-project
-```
+- `src/app/` file-based routes (Expo Router): `(auth)` login and register, `(app)` tabs and the More stack
+- `src/api/` the API client and response types
+- `src/auth/` sign-in state and secure token storage
+- `src/features/` data hooks and forms per feature
+- `src/components/` shared UI building blocks
+- `src/lib/` money, amount and date helpers (unit tested)
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Conventions
 
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Money from the API is a string and is never used in floating-point arithmetic (`toCents`/`fromCents`). The auth token lives
+only in secure storage. See `AGENTS.md` for the rules used when generating code.
